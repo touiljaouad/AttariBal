@@ -73,7 +73,7 @@ export default function CatalogClient({ initial, initialFilters, categories, bra
         <label className="field-label">{t("catalog.search")}</label>
         <div className="relative">
           <input className="input pe-9" value={filters.q} onChange={(e) => update("q", e.target.value)} placeholder={t("catalog.search")} />
-          {filters.q && <button type="button" onClick={() => update("q", "")} aria-label="Clear" className="absolute end-2 top-2 text-white/40 hover:text-white"><X size={16} /></button>}
+          {filters.q && <button type="button" onClick={() => update("q", "")} aria-label="Clear" className="absolute end-2 top-2 text-[#8792a4] hover:text-[#17243a]"><X size={16} /></button>}
         </div>
       </div>
       <div>
@@ -117,7 +117,7 @@ export default function CatalogClient({ initial, initialFilters, categories, bra
         <label className="field-label">{t("catalog.price")}</label>
         <div className="flex items-center gap-2">
           <input type="number" min="0" className="input !py-2 !text-xs" placeholder="0" value={filters.minPrice} onChange={(e) => update("minPrice", e.target.value)} />
-          <span className="text-white/30">—</span>
+          <span className="text-[#98a3b3]">—</span>
           <input type="number" min="0" className="input !py-2 !text-xs" placeholder="∞" value={filters.maxPrice} onChange={(e) => update("maxPrice", e.target.value)} />
         </div>
       </div>
@@ -138,7 +138,7 @@ export default function CatalogClient({ initial, initialFilters, categories, bra
           <option value="sold">{t("catalog.sold")}</option>
         </select>
       </div>
-      <button type="button" onClick={reset} className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4AF37] hover:underline">{t("catalog.reset")}</button>
+      <button type="button" onClick={reset} className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#123f8a] hover:underline">{t("catalog.reset")}</button>
     </div>
   );
 
@@ -147,21 +147,21 @@ export default function CatalogClient({ initial, initialFilters, categories, bra
       <div className="mb-10 max-w-2xl">
         <p className="eyebrow mb-4">Ataribal100original / {t("nav.shop")}</p>
         <h1 className="display text-4xl sm:text-6xl">{t("catalog.title")}</h1>
-        <p className="mt-5 text-sm leading-relaxed text-white/50">{t("catalog.subtitle")}</p>
+        <p className="mt-5 text-sm leading-relaxed text-[#68758a]">{t("catalog.subtitle")}</p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[250px_1fr]">
         <aside className={`lg:block ${showFilters ? "block" : "hidden"}`}>
-          <div className="border border-white/10 bg-[#101010] p-5 lg:sticky lg:top-28">{filterFields}</div>
+          <div className="border border-[#dce4ef] bg-white p-5 lg:sticky lg:top-28">{filterFields}</div>
         </aside>
         <div>
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#dce4ef] pb-5">
             <div className="flex items-center gap-4">
               <button type="button" onClick={() => setShowFilters((v) => !v)} className="btn btn-outline !min-h-9 !px-3 !text-[10px] lg:hidden"><SlidersHorizontal size={14} /> {t("catalog.filters")}</button>
-              <p className="text-xs text-white/45"><span className="font-bold text-white">{result.total}</span> {t("catalog.results")}</p>
-              {loading && <span className="text-[10px] uppercase tracking-widest text-[#D4AF37] pulse-soft">{t("common.loading")}</span>}
+              <p className="text-xs text-[#788497]"><span className="font-bold text-[#17243a]">{result.total}</span> {t("catalog.results")}</p>
+              {loading && <span className="text-[10px] uppercase tracking-widest text-[#123f8a] pulse-soft">{t("common.loading")}</span>}
             </div>
-            <label className="flex items-center gap-3 text-[11px] text-white/45">
+            <label className="flex items-center gap-3 text-[11px] text-[#788497]">
               {t("catalog.sort")}
               <select className="input !w-auto !py-2 !text-xs" value={filters.sort} onChange={(e) => update("sort", e.target.value)}>
                 <option value="newest">{t("catalog.newest")}</option>
@@ -176,20 +176,20 @@ export default function CatalogClient({ initial, initialFilters, categories, bra
               {result.items.map((product) => <ProductCard key={product.id} product={product} />)}
             </div>
           ) : (
-            <div className="border border-dashed border-white/15 px-6 py-20 text-center">
+            <div className="border border-dashed border-[#dce4ef] px-6 py-20 text-center">
               <h2 className="text-lg font-semibold">{t("catalog.empty")}</h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-white/45">{t("catalog.emptyText")}</p>
+              <p className="mx-auto mt-2 max-w-md text-sm text-[#788497]">{t("catalog.emptyText")}</p>
               <button type="button" onClick={reset} className="btn btn-outline mt-6">{t("catalog.reset")}</button>
             </div>
           )}
 
           {result.pages > 1 && (
             <div className="mt-10 flex items-center justify-center gap-2">
-              <button type="button" disabled={result.page <= 1} onClick={() => goToPage(result.page - 1)} className="grid h-9 w-9 place-items-center border border-white/15 disabled:opacity-30"><ChevronLeft size={16} /></button>
+              <button type="button" disabled={result.page <= 1} onClick={() => goToPage(result.page - 1)} className="grid h-9 w-9 place-items-center border border-[#dce4ef] disabled:opacity-30"><ChevronLeft size={16} /></button>
               {Array.from({ length: Math.min(result.pages, 7) }, (_, i) => i + 1).map((page) => (
-                <button key={page} type="button" onClick={() => goToPage(page)} className={`h-9 w-9 border text-xs ${page === result.page ? "border-[#D4AF37] bg-[#D4AF37] text-black" : "border-white/15 text-white/60 hover:border-white/40"}`}>{page}</button>
+                <button key={page} type="button" onClick={() => goToPage(page)} className={`h-9 w-9 border text-xs ${page === result.page ? "border-[#123f8a] bg-[#123f8a] text-black" : "border-[#dce4ef] text-[#65738a] hover:border-white/40"}`}>{page}</button>
               ))}
-              <button type="button" disabled={result.page >= result.pages} onClick={() => goToPage(result.page + 1)} className="grid h-9 w-9 place-items-center border border-white/15 disabled:opacity-30"><ChevronRight size={16} /></button>
+              <button type="button" disabled={result.page >= result.pages} onClick={() => goToPage(result.page + 1)} className="grid h-9 w-9 place-items-center border border-[#dce4ef] disabled:opacity-30"><ChevronRight size={16} /></button>
             </div>
           )}
         </div>
