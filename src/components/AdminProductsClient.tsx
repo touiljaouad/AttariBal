@@ -46,12 +46,12 @@ function StockEditor({ product, stores, onSaved }: { product: Row; stores: Store
   return (
     <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
       {stores.map((store) => (
-        <label key={store.id} className="flex items-center gap-1 text-[10px] text-white/40" title={store.shortName}>
+        <label key={store.id} className="flex items-center gap-1 text-[10px] text-[#8792a4]" title={store.shortName}>
           <span className="hidden xl:inline">{store.shortName.replace("Attari Bal ", "B")}:</span>
-          <input type="number" min="0" value={values[store.id] ?? 0} onChange={(e) => setValues((prev) => ({ ...prev, [store.id]: Math.max(0, Number(e.target.value) || 0) }))} className="w-12 border border-white/15 bg-[#151515] px-1 py-1 text-center text-[11px] text-white outline-none focus:border-[#D4AF37]" />
+          <input type="number" min="0" value={values[store.id] ?? 0} onChange={(e) => setValues((prev) => ({ ...prev, [store.id]: Math.max(0, Number(e.target.value) || 0) }))} className="w-12 border border-white/15 bg-[#151515] px-1 py-1 text-center text-[11px] text-[#263852] outline-none focus:border-[#D4AF37]" />
         </label>
       ))}
-      <button onClick={save} disabled={saving} className="text-[10px] font-bold text-[#D4AF37] hover:underline" title="Enregistrer les quantités">{saving ? <Loader2 size={13} className="animate-spin" /> : done ? "✓" : "Sauver"}</button>
+      <button onClick={save} disabled={saving} className="text-[10px] font-bold text-[#123f8a] hover:underline" title="Enregistrer les quantités">{saving ? <Loader2 size={13} className="animate-spin" /> : done ? "✓" : "Sauver"}</button>
     </div>
   );
 }
@@ -140,14 +140,14 @@ export default function AdminProductsClient({
   return (
     <div>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div><p className="eyebrow mb-3">Catalogue</p><h1 className="display text-3xl sm:text-4xl">Gestion des articles</h1><p className="mt-2 text-sm text-white/45">{result.total} article(s) au total.</p></div>
+        <div><p className="eyebrow mb-3">Catalogue</p><h1 className="display text-3xl sm:text-4xl">Gestion des articles</h1><p className="mt-2 text-sm text-[#78869a]">{result.total} article(s) au total.</p></div>
         <Link href="/admin/products/new" className="btn btn-gold">+ Ajouter un article</Link>
       </div>
 
-      {notice && <div className="mb-5 border border-[#D4AF37]/40 bg-[#D4AF37]/10 p-3 text-xs text-[#e8cd76]">{notice}</div>}
+      {notice && <div className="mb-5 border border-[#D4AF37]/40 bg-[#edf3fc] p-3 text-xs text-[#e8cd76]">{notice}</div>}
 
       <div className="admin-card mb-5 grid gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6">
-        <div className="relative sm:col-span-3 lg:col-span-2"><Search size={14} className="absolute start-3 top-3 text-white/30" /><input className="input !ps-9 !py-1.5 !text-xs" placeholder="Rechercher nom, marque, référence…" value={filters.q} onChange={(e) => update("q", e.target.value)} /></div>
+        <div className="relative sm:col-span-3 lg:col-span-2"><Search size={14} className="absolute start-3 top-3 text-[#9aa5b5]" /><input className="input !ps-9 !py-1.5 !text-xs" placeholder="Rechercher nom, marque, référence…" value={filters.q} onChange={(e) => update("q", e.target.value)} /></div>
         <select className={select} value={filters.brand} onChange={(e) => update("brand", e.target.value)}><option value="">Toutes marques</option>{brands.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select>
         <select className={select} value={filters.category} onChange={(e) => update("category", e.target.value)}><option value="">Toutes catégories</option>{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
         <select className={select} value={filters.condition} onChange={(e) => update("condition", e.target.value)}><option value="">Tous états</option>{["Neuf avec étiquette", "Neuf sans étiquette", "Comme neuf", "Très bon état", "Bon état", "État satisfaisant"].map((c) => <option key={c}>{c}</option>)}</select>
@@ -160,18 +160,18 @@ export default function AdminProductsClient({
 
       {selected.length > 0 && (
         <div className="mb-4 flex flex-wrap items-center gap-2 border border-[#D4AF37]/30 bg-[#D4AF37]/[0.06] p-3">
-          <span className="me-2 text-xs text-[#D4AF37]">{selected.length} sélectionné(s)</span>
+          <span className="me-2 text-xs text-[#123f8a]">{selected.length} sélectionné(s)</span>
           <button onClick={() => void bulk("publish")} className="btn btn-outline !min-h-8 !px-3 !text-[9px]">Publier</button>
           <button onClick={() => void bulk("unpublish")} className="btn btn-outline !min-h-8 !px-3 !text-[9px]">Dépublier</button>
           <button onClick={() => void bulk("sold")} className="btn btn-outline !min-h-8 !px-3 !text-[9px]">Marquer vendu</button>
           <button onClick={() => void bulk("delete")} className="btn btn-outline !min-h-8 !px-3 !text-[9px] text-red-300">Supprimer</button>
-          <button onClick={() => setSelected([])} className="ms-auto text-[10px] text-white/40 hover:text-white">Annuler</button>
+          <button onClick={() => setSelected([])} className="ms-auto text-[10px] text-[#8792a4] hover:text-[#263852]">Annuler</button>
         </div>
       )}
 
       <div className={`admin-card overflow-x-auto transition ${loading ? "opacity-60" : ""}`}>
         <table className="w-full min-w-[1050px] text-left text-xs">
-          <thead className="border-b border-white/10 text-[10px] uppercase tracking-[0.12em] text-white/35">
+          <thead className="border-b border-[#e8edf4] text-[10px] uppercase tracking-[0.12em] text-[#929eaf]">
             <tr>
               <th className="p-4"><input type="checkbox" checked={result.items.length > 0 && selected.length === result.items.length} onChange={(e) => setSelected(e.target.checked ? result.items.map((r) => r.id) : [])} className="accent-[#D4AF37]" /></th>
               <th className="p-4">Article</th><th className="p-4">Prix</th><th className="p-4">État</th><th className="p-4">Statut</th><th className="p-4">Stock par magasin</th><th className="p-4">Actions</th>
@@ -182,24 +182,24 @@ export default function AdminProductsClient({
               const total = product.inventory.reduce((s, row) => s + row.quantity, 0);
               const stockLabel = product.status === "sold" ? "Vendu" : total === 0 ? "Épuisé" : total <= 2 ? "Stock faible" : "Disponible";
               return (
-                <tr key={product.id} className="table-row border-b border-white/[0.06]">
+                <tr key={product.id} className="table-row border-b border-[#e8edf4]">
                   <td className="p-4"><input type="checkbox" checked={selected.includes(product.id)} onChange={(e) => setSelected(e.target.checked ? [...selected, product.id] : selected.filter((id) => id !== product.id))} className="accent-[#D4AF37]" /></td>
                   <td className="p-4">
                     <div className="flex items-center gap-3">
                       <div className="relative h-14 w-11 shrink-0 overflow-hidden bg-[#1b1b1b]">{product.images[0] ? <Image src={product.images.find((i) => i.isMain)?.url || product.images[0].url} alt="" fill sizes="44px" className="object-cover" unoptimized /> : null}</div>
-                      <div><Link href={`/admin/products/${product.id}/edit`} className="font-semibold hover:text-[#D4AF37]">{product.name}</Link><p className="mt-1 text-[10px] text-white/35">{product.brand?.name || "—"} · {product.category?.name || "—"} · {product.gender}</p></div>
+                      <div><Link href={`/admin/products/${product.id}/edit`} className="font-semibold hover:text-[#123f8a]">{product.name}</Link><p className="mt-1 text-[10px] text-[#929eaf]">{product.brand?.name || "—"} · {product.category?.name || "—"} · {product.gender}</p></div>
                     </div>
                   </td>
-                  <td className="p-4 font-semibold text-[#D4AF37]">{formatPrice(product.price)}</td>
-                  <td className="p-4 text-white/60">{product.condition}{product.sizes.length ? <span className="mt-1 block text-[10px] text-white/30">{product.sizes.join(", ")}</span> : null}</td>
-                  <td className="p-4"><div className="flex flex-col gap-1"><span className={`badge w-fit ${product.status === "published" ? "bg-emerald-500/15 text-emerald-300" : product.status === "draft" ? "bg-white/10 text-white/60" : "badge-sold"}`}>{product.status === "published" ? "Publié" : product.status === "draft" ? "Brouillon" : "Vendu"}</span><span className={`badge w-fit ${stockLabel === "Stock faible" ? "badge-low" : "bg-white/[0.06] text-white/45"}`}>{stockLabel}</span></div></td>
+                  <td className="p-4 font-semibold text-[#123f8a]">{formatPrice(product.price)}</td>
+                  <td className="p-4 text-[#65738a]">{product.condition}{product.sizes.length ? <span className="mt-1 block text-[10px] text-[#9aa5b5]">{product.sizes.join(", ")}</span> : null}</td>
+                  <td className="p-4"><div className="flex flex-col gap-1"><span className={`badge w-fit ${product.status === "published" ? "bg-emerald-500/15 text-emerald-300" : product.status === "draft" ? "bg-[#eef2f8] text-[#65738a]" : "badge-sold"}`}>{product.status === "published" ? "Publié" : product.status === "draft" ? "Brouillon" : "Vendu"}</span><span className={`badge w-fit ${stockLabel === "Stock faible" ? "badge-low" : "bg-white/[0.06] text-[#78869a]"}`}>{stockLabel}</span></div></td>
                   <td className="p-4"><StockEditor product={product} stores={stores} onSaved={() => void load(filters)} /></td>
                   <td className="p-4">
                     <div className="flex items-center gap-2">
-                      <Link href={`/admin/products/${product.id}/edit`} title="Modifier" className="text-white/55 hover:text-[#D4AF37]"><Pencil size={15} /></Link>
-                      <button onClick={() => void quickAction(product.id, "duplicate")} title="Dupliquer" className="text-white/55 hover:text-[#D4AF37]"><Copy size={15} /></button>
+                      <Link href={`/admin/products/${product.id}/edit`} title="Modifier" className="text-[#263852]/55 hover:text-[#123f8a]"><Pencil size={15} /></Link>
+                      <button onClick={() => void quickAction(product.id, "duplicate")} title="Dupliquer" className="text-[#263852]/55 hover:text-[#123f8a]"><Copy size={15} /></button>
                       {product.status !== "published" && <button onClick={() => void quickAction(product.id, "publish")} title="Publier sur le site" aria-label="Publier" className="text-emerald-400 hover:text-emerald-300"><Eye size={15} /></button>}
-                      {product.status === "published" && <button onClick={() => void quickAction(product.id, "unpublish")} title="Retirer du site (brouillon)" aria-label="Dépublier" className="text-white/50 hover:text-white"><EyeOff size={15} /></button>}
+                      {product.status === "published" && <button onClick={() => void quickAction(product.id, "unpublish")} title="Retirer du site (brouillon)" aria-label="Dépublier" className="text-[#718096] hover:text-[#263852]"><EyeOff size={15} /></button>}
                       <button onClick={() => void quickAction(product.id, "delete")} title="Supprimer" className="text-red-300/70 hover:text-red-300"><Trash2 size={15} /></button>
                     </div>
                   </td>
@@ -208,13 +208,13 @@ export default function AdminProductsClient({
             })}
           </tbody>
         </table>
-        {!result.items.length && <p className="py-14 text-center text-sm text-white/40">Aucun article ne correspond à ces filtres.</p>}
+        {!result.items.length && <p className="py-14 text-center text-sm text-[#8792a4]">Aucun article ne correspond à ces filtres.</p>}
       </div>
 
       {result.pages > 1 && (
         <div className="mt-6 flex items-center justify-center gap-2">
           <button disabled={result.page <= 1} onClick={() => { const next = { ...filters, page: String(result.page - 1) }; setFilters(next); void load(next); }} className="grid h-9 w-9 place-items-center border border-white/15 disabled:opacity-30"><ChevronLeft size={16} /></button>
-          <span className="text-xs text-white/50">Page {result.page} / {result.pages}</span>
+          <span className="text-xs text-[#718096]">Page {result.page} / {result.pages}</span>
           <button disabled={result.page >= result.pages} onClick={() => { const next = { ...filters, page: String(result.page + 1) }; setFilters(next); void load(next); }} className="grid h-9 w-9 place-items-center border border-white/15 disabled:opacity-30"><ChevronRight size={16} /></button>
         </div>
       )}
