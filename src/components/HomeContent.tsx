@@ -114,7 +114,7 @@ export default function HomeContent({ latest, featured, categories, brands, stor
       <section className="border-y border-[#e4eaf2] bg-white py-14">
         <div className="container-wide grid items-center gap-8 lg:grid-cols-[1fr_1fr]">
           <div className="relative min-h-[300px] overflow-hidden rounded-lg bg-[#dce5f2]">
-            <Image src="/images/store-editorial.jpg" alt="Univers et sélection Atari Bal" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" unoptimized />
+            <Image src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85" alt="Univers et sélection Atari Bal" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" unoptimized />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0d2f69]/70 to-transparent" />
             <div className="absolute bottom-5 start-5 text-white"><p className="text-[10px] font-bold uppercase tracking-[.2em]">@atari_bal</p><p className="mt-1 text-xl font-bold">Atari Bal</p></div>
           </div>
