@@ -17,24 +17,10 @@ const schema = z.object({
 export async function GET() {
   const exists = await adminsExist();
   const token = await getSetupToken();
-  let runtimeContextAvailable = false;
-  let runtimeSecretPresent = false;
-  try {
-    const env = getCloudflareContext().env as unknown as Record<string, unknown>;
-    runtimeContextAvailable = true;
-    runtimeSecretPresent = typeof env.ADMIN_SETUP_TOKEN === "string" && env.ADMIN_SETUP_TOKEN.length > 0;
-  } catch {
-    // Diagnostic only: never expose an exception or secret value.
-  }
-  return Response.json({
-    available: !exists,
-    tokenConfigured: Boolean(token),
-    diagnostics: {
-      runtimeContextAvailable,
-      runtimeSecretPresent,
-      processSecretPresent: Boolean(process.env.ADMIN_SETUP_TOKEN),
-    },
-  });
+  return Response.json(
+    { available: !exists, tokenConfigured: Boolean(token) },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 export async function POST(request: Request) {
