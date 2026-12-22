@@ -33,31 +33,26 @@ export default function HomeContent({ latest, featured, categories, brands, stor
   const { t } = useLanguage();
   return (
     <>
-      <section className="relative overflow-hidden bg-[#123f8a] text-white">
-        <div className="absolute inset-y-0 end-0 hidden w-[54%] lg:block">
-          <Image src="/images/hero-editorial.jpg" alt="Sélection de vêtements seconde main" fill priority sizes="54vw" className="object-cover object-center" unoptimized />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#123f8a] via-[#123f8a]/45 to-transparent" />
+      <section className="relative isolate overflow-hidden bg-[#123f8a] text-white">
+        <div className="absolute inset-y-0 end-0 w-full lg:w-[58%]">
+          <Image src="/images/hero-editorial.jpg" alt="Sélection de vêtements seconde main" fill priority sizes="(max-width:1024px) 100vw, 58vw" className="object-cover object-[center_35%]" unoptimized />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#123f8a] via-[#123f8a]/90 to-[#123f8a]/15 lg:via-[#123f8a]/65 lg:to-transparent" />
         </div>
-        <div className="container-wide relative grid min-h-[620px] items-center py-20 lg:grid-cols-[1fr_.8fr]">
-          <div className="max-w-2xl">
-            <p className="mb-7 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.22em] text-white/75"><span className="h-px w-9 bg-white/70" /> {t("hero.kicker")}</p>
-            <h1 className="display text-[clamp(3.1rem,7vw,6.4rem)] uppercase leading-[.98]">{t("hero.line1")}<br />{t("hero.line2")}<br /><span className="text-[#dce8ff]">{t("hero.line3")}</span></h1>
-            <p className="mt-7 max-w-lg text-base leading-relaxed text-white/80">{t("hero.text")}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+        <div className="container-wide relative flex min-h-[560px] items-center py-20 lg:min-h-[590px]">
+          <div className="max-w-[720px]">
+            <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.22em] text-white/75"><span className="h-px w-9 bg-white/70" /> {t("hero.kicker")}</p>
+            <h1 className="display max-w-[700px] text-[clamp(2.6rem,5.4vw,5rem)] uppercase leading-[1.02]">{t("hero.line1")}<br />{t("hero.line2")}<br /><span className="text-[#dce8ff]">{t("hero.line3")}</span></h1>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/85">{t("hero.text")}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/boutique" className="btn btn-white">{t("hero.cta")} <ArrowRight size={15} /></Link>
               <Link href="/magasins" className="btn !border-white/50 !bg-transparent !text-white hover:!bg-white/10">{t("hero.cta2")}</Link>
             </div>
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/20 pt-5 text-[10px] font-semibold uppercase tracking-[.12em] text-white/65">
+            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/20 pt-5 text-[10px] font-semibold uppercase tracking-[.12em] text-white/70">
               <span>{categories.length} {t("catalog.category").toLowerCase()}</span><span>{brands.length} {t("catalog.brand").toLowerCase()}</span><span>{stores.length} {t("nav.stores").toLowerCase()}</span>
             </div>
           </div>
-          <div className="relative hidden min-h-[390px] lg:block">
-            <div className="absolute bottom-8 end-2 w-[210px] rounded-xl border border-white/20 bg-white p-3 shadow-2xl">
-              <Image src="/logo-round.svg" alt="Atari Bal — Seconde main" width={190} height={190} className="w-full" />
-            </div>
-          </div>
         </div>
-      </section>
+      </section>>
 
       <section className="border-b border-[#e1e7f0] bg-white">
         <div className="container-wide flex flex-wrap items-center justify-center gap-x-10 gap-y-3 py-5 text-[10px] font-bold uppercase tracking-[.17em] text-[#52617a]">
