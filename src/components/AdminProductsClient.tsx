@@ -44,14 +44,14 @@ function StockEditor({ product, stores, onSaved }: { product: Row; stores: Store
     } finally { setSaving(false); }
   }
   return (
-    <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+    <div className="flex min-w-[250px] flex-wrap items-center gap-x-3 gap-y-2" onClick={(e) => e.stopPropagation()}>
       {stores.map((store) => (
         <label key={store.id} className="flex items-center gap-1 text-[10px] text-[#8792a4]" title={store.shortName}>
           <span className="hidden xl:inline">{store.shortName.replace("Attari Bal ", "B")}:</span>
-          <input type="number" min="0" value={values[store.id] ?? 0} onChange={(e) => setValues((prev) => ({ ...prev, [store.id]: Math.max(0, Number(e.target.value) || 0) }))} className="w-12 border border-white/15 bg-[#151515] px-1 py-1 text-center text-[11px] text-[#263852] outline-none focus:border-[#D4AF37]" />
+          <input type="number" min="0" value={values[store.id] ?? 0} onChange={(e) => setValues((prev) => ({ ...prev, [store.id]: Math.max(0, Number(e.target.value) || 0) }))} className="h-9 w-[58px] rounded-md border border-[#d8e0ec] bg-white px-2 text-center text-xs font-semibold text-[#17243a] outline-none transition focus:border-[#123f8a] focus:ring-2 focus:ring-[#123f8a]/10" />
         </label>
       ))}
-      <button onClick={save} disabled={saving} className="text-[10px] font-bold text-[#123f8a] hover:underline" title="Enregistrer les quantités">{saving ? <Loader2 size={13} className="animate-spin" /> : done ? "✓" : "Sauver"}</button>
+      <button onClick={save} disabled={saving} className="rounded px-2 py-2 text-[10px] font-bold text-[#123f8a] hover:bg-[#edf3fc] hover:underline" title="Enregistrer les quantités">{saving ? <Loader2 size={13} className="animate-spin" /> : done ? "✓" : "Sauver"}</button>
     </div>
   );
 }
