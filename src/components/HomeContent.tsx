@@ -52,7 +52,7 @@ export default function HomeContent({ latest, featured, categories, brands, stor
             </div>
           </div>
         </div>
-      </section>>
+      </section>
 
       <section className="border-b border-[#e1e7f0] bg-white">
         <div className="container-wide flex flex-wrap items-center justify-center gap-x-10 gap-y-3 py-5 text-[10px] font-bold uppercase tracking-[.17em] text-[#52617a]">
