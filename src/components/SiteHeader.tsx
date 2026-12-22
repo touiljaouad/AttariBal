@@ -13,7 +13,6 @@ export default function SiteHeader({ whatsappUrl = WHATSAPP_URL }: { whatsappUrl
   const { t } = useLanguage();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-
   const links = [
     { href: "/", label: t("nav.home") },
     { href: "/boutique", label: t("nav.shop") },
@@ -23,62 +22,41 @@ export default function SiteHeader({ whatsappUrl = WHATSAPP_URL }: { whatsappUrl
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#080808]/95 backdrop-blur-xl">
-      <div className="hidden border-b border-white/[0.07] md:block">
-        <div className="container-wide flex h-9 items-center justify-between text-[10px] tracking-[0.12em] text-white/45">
-          <span className="uppercase">Mohammédia · Maroc · 100% original</span>
-          <div className="flex items-center gap-5">
-            <a href={PHONE_HREF} className="flex items-center gap-1.5 hover:text-[#D4AF37]"><Phone size={12} /> {PHONE}</a>
-            <Link href="/faq" className="hover:text-[#D4AF37]">{t("nav.faq")}</Link>
-            <Link href="/admin" className="hover:text-[#D4AF37]">{t("nav.admin")}</Link>
+    <header className="sticky top-0 z-50 border-b border-[#dfe6f0] bg-white/95 shadow-[0_3px_18px_rgba(20,45,85,.045)] backdrop-blur-xl">
+      <div className="bg-[#123f8a] text-white">
+        <div className="container-wide flex h-8 items-center justify-between text-[10px] font-semibold tracking-[.08em]">
+          <span className="flex items-center gap-2"><MapPin size={11} /> MOHAMMÉDIA · MAROC <span className="hidden text-white/55 sm:inline">|</span><span className="hidden sm:inline">SECONDE MAIN · 100% ORIGINALE</span></span>
+          <div className="flex items-center gap-4">
+            <a href={PHONE_HREF} className="hidden items-center gap-1.5 text-white/85 transition hover:text-white sm:flex"><Phone size={11} /> {PHONE}</a>
+            <Link href="/faq" className="text-white/85 transition hover:text-white">{t("nav.faq")}</Link>
+            <Link href="/admin" className="text-white/85 transition hover:text-white">{t("nav.admin")}</Link>
           </div>
         </div>
       </div>
-      <div className="container-wide flex h-[72px] items-center justify-between gap-6">
+      <div className="container-wide flex min-h-[76px] items-center justify-between gap-4">
         <BrandLogo />
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
           {links.map((link) => {
             const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition ${active ? "text-[#D4AF37]" : "text-white/70 hover:text-white"}`}
-              >
-                {link.label}
-                {active && <span className="absolute -bottom-0.5 start-0 h-px w-full bg-[#D4AF37]" />}
-              </Link>
-            );
+            return <Link key={link.href} href={link.href} className={`relative py-3 text-[11px] font-bold uppercase tracking-[.1em] transition ${active ? "text-[#123f8a]" : "text-[#536176] hover:text-[#123f8a]"}`}>
+              {link.label}
+              {active && <span className="absolute inset-x-0 bottom-1 h-[2px] rounded-full bg-[#123f8a]" />}
+            </Link>;
           })}
         </nav>
         <div className="flex items-center gap-2.5">
           <div className="hidden sm:block"><LanguageSwitcher /></div>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hidden h-9 w-9 place-items-center rounded-full border border-white/15 text-white/70 transition hover:border-[#D4AF37] hover:text-[#D4AF37] sm:grid">
-            <InstagramIcon size={15} />
-          </a>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold !min-h-9 !px-3 !text-[10px]">
-            <MessageCircle size={14} /> <span className="hidden xl:inline">WhatsApp</span>
-          </a>
-          <button type="button" onClick={() => setOpen((v) => !v)} aria-label={t("nav.menu")} aria-expanded={open} className="grid h-9 w-9 place-items-center border border-white/15 lg:hidden">
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hidden h-9 w-9 place-items-center rounded-full border border-[#dce4ef] text-[#123f8a] transition hover:border-[#123f8a] hover:bg-[#edf2fa] sm:grid"><InstagramIcon size={15} /></a>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold !min-h-10 !rounded-md !px-3 !text-[10px]"><MessageCircle size={14} /><span className="hidden xl:inline">WhatsApp</span></a>
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-label={t("nav.menu")} aria-expanded={open} className="grid h-10 w-10 place-items-center rounded-md border border-[#dce4ef] text-[#123f8a] lg:hidden">{open ? <X size={18} /> : <Menu size={18} />}</button>
         </div>
       </div>
-      {open && (
-        <div className="border-t border-white/10 bg-[#0d0d0d] lg:hidden">
-          <nav className="container-wide flex flex-col py-4">
-            {[...links, { href: "/faq", label: t("nav.faq") }, { href: "/admin", label: t("nav.admin") }].map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="border-b border-white/[0.06] py-3 text-sm uppercase tracking-[0.14em] text-white/75">
-                {link.label}
-              </Link>
-            ))}
-            <div className="mt-4 flex items-center justify-between">
-              <LanguageSwitcher />
-              <span className="flex items-center gap-1.5 text-[11px] text-white/50"><MapPin size={13} /> Mohammédia</span>
-            </div>
-          </nav>
-        </div>
-      )}
+      {open && <div className="border-t border-[#e4eaf2] bg-white lg:hidden">
+        <nav className="container-wide flex flex-col py-3">
+          {[...links, { href: "/faq", label: t("nav.faq") }, { href: "/admin", label: t("nav.admin") }].map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="border-b border-[#edf0f5] py-3 text-sm font-semibold text-[#31425c]">{link.label}</Link>)}
+          <div className="mt-4 flex items-center justify-between"><LanguageSwitcher /><span className="flex items-center gap-1.5 text-[11px] text-[#6b7890]"><MapPin size={13} /> Mohammédia</span></div>
+        </nav>
+      </div>}
     </header>
   );
 }
