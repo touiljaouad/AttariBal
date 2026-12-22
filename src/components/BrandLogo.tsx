@@ -1,17 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function BrandLogo({ href = "/", compact = false }: { href?: string; compact?: boolean }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-2.5 shrink-0" aria-label="Ataribal100original — accueil">
-      <span className="brand-mark" aria-hidden="true">
-        A<span className="text-[8px] self-end mb-[6px]">100</span>
-      </span>
-      {!compact && (
-        <span className="flex flex-col">
-          <span className="brand-name text-white">ATARIBAL</span>
-          <span className="brand-sub mt-1">100 ORIGINAL</span>
-        </span>
-      )}
+    <Link href={href} className="inline-flex shrink-0 items-center" aria-label="Atari Bal — accueil">
+      <Image
+        src={compact ? "/logo-round.svg" : "/logo-horizontal.svg"}
+        alt="Atari Bal — vêtements d'occasion, 100% originale"
+        width={compact ? 58 : 164}
+        height={compact ? 58 : 72}
+        priority
+        className={compact ? "h-12 w-12 object-contain" : "h-[58px] w-[134px] object-contain sm:h-[66px] sm:w-[152px]"}
+      />
     </Link>
   );
 }
