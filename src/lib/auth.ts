@@ -43,11 +43,10 @@ export async function createSession(adminId: number) {
   return token;
 }
 
-async function isSecureRequest() {
-  const store = await headers();
-  const proto = store.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
-  if (proto) return proto === "https";
-  return process.env.NODE_ENV === "production" && !process.env.ALLOW_INSECURE_COOKIES;
+function isSecureRequest() {
+  // Production is served behind Cloudflare HTTPS; never allow session cookies
+  // to be downgraded based on a forwarded request header.
+  return process.env.NODE_ENV === "production";
 }
 
 export async function destroySession() {
