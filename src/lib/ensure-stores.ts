@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { db } from "@/db";
 import { stores } from "@/db/schema";
 
@@ -47,8 +48,8 @@ export async function ensureDefaultStores() {
     .onConflictDoUpdate({
       target: stores.key,
       set: {
-        address: "Mohammédia, Morocco",
-        mapsUrl: "https://maps.app.goo.gl/tEzMNy3VtzHqCfdv7",
+        address: sql`excluded.address`,
+        mapsUrl: sql`excluded.maps_url`,
       },
     });
 }
