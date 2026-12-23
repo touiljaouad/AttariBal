@@ -4,6 +4,7 @@ import { activityLog, admins } from "@/db/schema";
 import { clientIp, constantTimeEqual, jsonError, rateLimit, readJson } from "@/lib/api";
 import { adminsExist, createSession, hashPassword } from "@/lib/auth";
 import { getSetupToken } from "@/lib/setup-token";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,10 @@ const schema = z.object({
 export async function GET() {
   const exists = await adminsExist();
   const token = await getSetupToken();
-  return Response.json({ available: !exists, tokenConfigured: Boolean(token) });
+  return Response.json(
+    { available: !exists, tokenConfigured: Boolean(token) },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 export async function POST(request: Request) {

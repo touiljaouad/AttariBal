@@ -80,7 +80,11 @@ export function rateLimit(key: string, max: number, windowMs: number) {
 }
 
 export function clientIp(request: Request) {
-  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  // Cloudflare overwrites this edge-provided header; prefer it to client-
+  // supplied forwarding headers when deployed on Workers.
+  return request.headers.get("cf-connecting-ip")?.trim()
+    || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    || "local";
 }
 
 export function requireOriginOrFail(request: Request) {

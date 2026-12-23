@@ -1,10 +1,10 @@
+import { sql } from "drizzle-orm";
 import { db } from "@/db";
 import { stores } from "@/db/schema";
 
 /**
- * Ensure the two real Attari Bal locations exist before rendering forms
- * that need per-store inventory. Safe to call on every admin form request:
- * existing rows are preserved and never duplicated.
+ * Keep the public store directions synchronized with the owner's current
+ * Google Maps locations. Existing inventory/store IDs are preserved.
  */
 export async function ensureDefaultStores() {
   await db
@@ -14,10 +14,8 @@ export async function ensureDefaultStores() {
         key: "attari-bal-1",
         name: "Attari Bal 1",
         shortName: "ATTARI BAL 1",
-        address: "MJQF+68Q, Mohammédia, Morocco",
-        plusCode: "MJQF+68Q",
-        mapsUrl:
-          "https://www.google.com/maps/search/?api=1&query=MJQF%2B68Q%2C%20Mohamm%C3%A9dia%2C%20Morocco",
+        address: "Mohammédia, Morocco",
+        mapsUrl: "https://maps.app.goo.gl/tEzMNy3VtzHqCfdv7",
         hours: {
           lundi: "12:00–22:00",
           mardi: "12:00–22:00",
@@ -31,12 +29,10 @@ export async function ensureDefaultStores() {
       },
       {
         key: "attari-bal-2",
-        name: "Attari Bal 2 (Derb Chabab)",
+        name: "Attari Bal 2",
         shortName: "ATTARI BAL 2",
-        address:
-          "Next to Collège Abderrahman Chennaf, Boulevard Al Houria, Derb Chabab, Mohammédia, Morocco",
-        mapsUrl:
-          "https://www.google.com/maps/search/?api=1&query=Coll%C3%A8ge%20Abderrahman%20Chennaf%2C%20Boulevard%20Al%20Houria%2C%20Derb%20Chabab%2C%20Mohamm%C3%A9dia%2C%20Morocco",
+        address: "Mohammédia, Morocco",
+        mapsUrl: "https://maps.app.goo.gl/RTRXuTduhetRxAw57",
         hours: {
           lundi: "00:00–23:00",
           mardi: "00:00–23:00",
@@ -49,5 +45,11 @@ export async function ensureDefaultStores() {
         sortOrder: 2,
       },
     ])
-    .onConflictDoNothing({ target: stores.key });
+    .onConflictDoUpdate({
+      target: stores.key,
+      set: {
+        address: sql`excluded.address`,
+        mapsUrl: sql`excluded.maps_url`,
+      },
+    });
 }
