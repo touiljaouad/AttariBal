@@ -3,11 +3,13 @@ import HomeContent from "@/components/HomeContent";
 import { db } from "@/db";
 import { brands, categories, products, settings, stores } from "@/db/schema";
 import { queryProducts } from "@/lib/catalog";
+import { ensureDefaultStores } from "@/lib/ensure-stores";
 import { toCardData } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+  await ensureDefaultStores();
   const [latest, featured, storeRows, [site], categoryRows, brandRows] = await Promise.all([
     queryProducts({ limit: 8 }),
     queryProducts({ featured: true, limit: 8 }),
